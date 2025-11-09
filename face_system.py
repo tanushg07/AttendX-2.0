@@ -246,9 +246,9 @@ Environment Variables:
     parser.add_argument(
         '--min-confidence-db',
         type=float,
-        default=70.0,
+        default=50.0,
         metavar='FLOAT',
-        help='Minimum confidence to log to database (default: 70.0)'
+        help='Minimum confidence to log to database (default: 50.0)'
     )
     
     # System options

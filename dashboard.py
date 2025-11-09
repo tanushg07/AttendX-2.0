@@ -262,7 +262,7 @@ class AttendanceDashboard:
             # Auto-refresh interval
             dcc.Interval(
                 id='interval-component',
-                interval=5*1000,  # 5 seconds
+                interval=2*1000,  # 2 seconds for faster updates
                 n_intervals=0
             ),
             
@@ -320,7 +320,7 @@ class AttendanceDashboard:
             [Input("interval-component", "n_intervals")]
         )
         def update_live_feed(n):
-            records = self.db.get_today_attendance()[:10]
+            records = self.db.get_today_attendance()[:50]  # Show last 50 records
             
             if not records:
                 return dbc.Alert("No recognitions yet today", color="info")
@@ -329,12 +329,16 @@ class AttendanceDashboard:
             for record in records:
                 confidence = record['confidence_score']
                 
+                # Color coding based on confidence
                 if confidence >= 80:
                     color = "success"
                     icon = "fa-check-circle"
-                elif confidence >= 60:
+                elif confidence >= 65:
+                    color = "info"
+                    icon = "fa-info-circle"
+                elif confidence >= 50:
                     color = "warning"
-                    icon = "fa-exclamation-circle"
+                    icon = "fa-exclamation-triangle"
                 else:
                     color = "danger"
                     icon = "fa-times-circle"
