@@ -1,0 +1,11 @@
+# Development and CI tooling. Excludes dlib, so it installs quickly.
+# The test suite stubs the face detector and does not need a camera.
+setuptools<70
+numpy==1.26.4
+pandas==2.2.2
+plotly==5.22.0
+dash==2.17.1
+dash-bootstrap-components==1.6.0
+opencv-python-headless==4.10.0.84
+pytest==8.3.2
+ruff==0.6.4

@@ -1,0 +1,38 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Secrets and local configuration ----
+.env
+.env.*
+!.env.example
+
+# ---- Biometric and personal data: never commit ----
+# Face photos, encodings and attendance records are personal data.
+data/known_faces/*
+!data/known_faces/.gitkeep
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.npz
+data/backups/
+logs/
+*.log
+exports/
+*.csv
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
